@@ -57,7 +57,10 @@ function LineView({ projects, onOpen, filter, setFilter }) {
     const el = scroller.current;
     if (!el || !drag.current.active) return;
     const dx = event.clientX - drag.current.x;
-    drag.current.moved += Math.abs(dx);
+    // Track the furthest displacement from the press point, not the sum
+    // of per-event deltas: summing cumulative offsets makes even a
+    // jittery click look like a drag and swallows the open.
+    drag.current.moved = Math.max(drag.current.moved, Math.abs(dx));
     el.scrollLeft = drag.current.scroll - dx;
   };
 
