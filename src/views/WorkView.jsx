@@ -30,7 +30,7 @@ function Chips({ filter, setFilter, projects }) {
 
 function LineView({ projects, onOpen, filter, setFilter }) {
   const scroller = useRef(null);
-  const drag = useRef({ active: false, x: 0, scroll: 0, moved: 0 });
+  const drag = useRef({ active: false, x: 0, scroll: 0, moved: 0, captured: false });
 
   useEffect(() => {
     const el = scroller.current;
@@ -49,8 +49,10 @@ function LineView({ projects, onOpen, filter, setFilter }) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     const el = scroller.current;
     if (!el) return;
-    drag.current = { active: true, x: event.clientX, scroll: el.scrollLeft, moved: 0 };
-    el.setPointerCapture?.(event.pointerId);
+    drag.current = { active: true, x: event.clientX, scroll: el.scrollLeft, moved: 0, captured: false };
+    // No pointer capture yet: capturing on pointerdown retargets the
+    // eventual click to the scroller, so plain clicks never reached
+    // the item buttons. Capture lazily once movement proves a drag.
   };
 
   const onPointerMove = (event) => {
@@ -61,12 +63,21 @@ function LineView({ projects, onOpen, filter, setFilter }) {
     // of per-event deltas: summing cumulative offsets makes even a
     // jittery click look like a drag and swallows the open.
     drag.current.moved = Math.max(drag.current.moved, Math.abs(dx));
-    el.scrollLeft = drag.current.scroll - dx;
+    if (!drag.current.captured && drag.current.moved > 9) {
+      el.setPointerCapture?.(event.pointerId);
+      drag.current.captured = true;
+    }
+    if (drag.current.captured) {
+      el.scrollLeft = drag.current.scroll - dx;
+    }
   };
 
   const endDrag = (event) => {
     drag.current.active = false;
-    scroller.current?.releasePointerCapture?.(event.pointerId);
+    if (drag.current.captured) {
+      scroller.current?.releasePointerCapture?.(event.pointerId);
+      drag.current.captured = false;
+    }
   };
 
   const handleOpen = (project) => {
