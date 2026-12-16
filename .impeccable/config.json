@@ -1,0 +1,12 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [
+      "cream-palette",
+      "hero-eyebrow-chip",
+      "italic-serif-display"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": []
+  }
+}

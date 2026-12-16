@@ -1,0 +1,39 @@
+/* ── design tokens ─────────────────────────────────────────── */
+:root {
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --paper: #f2f0e8;
+  --paper-2: #e8e5d8;
+  --ink: #14130f;
+  --ink-2: #5b584e;
+  --rule: rgba(20, 19, 15, 0.17);
+  --accent: #b8452e;
+  --room: #080807;
+  --room-ink: #f2efe4;
+  --room-dim: rgba(242, 239, 228, 0.8);
+
+  --header: 4.4rem;
+  --max: 82rem;
+  --edge: clamp(1.1rem, 3.2vw, 2.8rem);
+  --block: clamp(2.6rem, 6vw, 5rem);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html[data-theme="dark"] {
+  --paper: #0f0f0d;
+  --paper-2: #171714;
+  --ink: #f0ede1;
+  --ink-2: #a29e91;
+  --rule: rgba(240, 237, 225, 0.17);
+  --accent: #d4674a;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header: 3.9rem;
+  }
+}
