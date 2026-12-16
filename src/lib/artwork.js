@@ -642,7 +642,7 @@ export function getPlaqueCanvas(project) {
 
   mono(ctx, `№ ${project.no}`, 44, 58, 26, "rgba(22,21,15,.55)", "left", 0.18);
 
-  const title = project.short.toUpperCase();
+  const title = project.title.toUpperCase();
   let fs = 76;
   ctx.font = `400 ${fs}px ${DISPLAY}`;
   while (ctx.measureText(title).width > w - 300 && fs > 36) {

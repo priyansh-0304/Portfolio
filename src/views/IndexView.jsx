@@ -49,7 +49,7 @@ function GalleryIndex({ onOpen, navigate, setView, reducedMotion, theme, focused
       <div className="room__hud">
         <div className="room__top mono">
           <span className="room__count" aria-hidden="true">
-            {pad(focused + 1)} / {pad(PROJECTS.length)} — {current.short.toUpperCase()}
+            {pad(focused + 1)} / {pad(PROJECTS.length)} — {current.title.toUpperCase()}
           </span>
         </div>
 
